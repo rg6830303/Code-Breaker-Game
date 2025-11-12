@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Breaker – The Array Heist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>🔐 Code Breaker – The Array Heist</h1>
+            <div class="game-info">
+                <div class="level-display">Level: <span id="level">1</span></div>
+                <div class="timer-display">Time: <span id="timer">60</span>s</div>
+                <div class="pattern-hint">Find Pattern: <span id="patternHint">[?]</span></div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="array-container">
+                <h2>Vault Code Array</h2>
+                <div id="arrayDisplay" class="array-display"></div>
+                <div class="array-indices"></div>
+            </div>
+
+            <div class="operations-panel">
+                <h2>Operations</h2>
+                
+                <div class="operation-section">
+                    <h3>Insert</h3>
+                    <div class="input-group">
+                        <label>Index:</label>
+                        <input type="number" id="insertIndex" min="0" max="9" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label>Value (0-9):</label>
+                        <input type="number" id="insertValue" min="0" max="9" value="0">
+                    </div>
+                    <button id="insertBtn" class="btn btn-insert">Insert</button>
+                </div>
+
+                <div class="operation-section">
+                    <h3>Delete</h3>
+                    <div class="input-group">
+                        <label>Index:</label>
+                        <input type="number" id="deleteIndex" min="0" max="9" value="0">
+                    </div>
+                    <button id="deleteBtn" class="btn btn-delete">Delete</button>
+                </div>
+
+                <div class="operation-section">
+                    <h3>Search Pattern</h3>
+                    <div class="input-group">
+                        <label>Pattern (e.g., 2,1,4):</label>
+                        <input type="text" id="patternInput" placeholder="2,1,4">
+                    </div>
+                    <button id="searchBtn" class="btn btn-search">Search</button>
+                </div>
+
+                <div class="operation-section">
+                    <button id="resetBtn" class="btn btn-reset">Reset Array</button>
+                    <button id="startGameBtn" class="btn btn-start">Start New Game</button>
+                </div>
+            </div>
+
+            <div class="feedback-panel">
+                <h2>Status</h2>
+                <div id="feedback" class="feedback-message">Ready to break the code!</div>
+                <div id="history" class="operation-history"></div>
+            </div>
+        </div>
+
+        <div id="victoryModal" class="modal">
+            <div class="modal-content">
+                <h2>🎉 Level Complete! 🎉</h2>
+                <p id="victoryMessage"></p>
+                <button id="nextLevelBtn" class="btn btn-success">Next Level</button>
+                <button id="restartBtn" class="btn btn-secondary">Restart</button>
+            </div>
+        </div>
+
+        <div id="gameOverModal" class="modal">
+            <div class="modal-content">
+                <h2>⏰ Time's Up!</h2>
+                <p>You ran out of time. Try again!</p>
+                <button id="retryBtn" class="btn btn-success">Retry</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
